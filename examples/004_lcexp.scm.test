@@ -1,0 +1,4 @@
+> (occurs-free? 'x (parse-expression '(lambda (y) x)))
+#t
+> (unparse (parse-expression '(lambda (y) x)))
+{lambda {y} x}
