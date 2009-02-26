@@ -1,0 +1,14 @@
+> (extend-env* (list 'a 'b) (list 5) (empty-env))
+#<procedure:report-var-val-length-mismatch>
+> (extend-env* (list 'a 'b) (list 5 1 8) (empty-env))
+#<procedure:report-var-val-length-mismatch>
+> (extend-env* '() '() (empty-env))
+{empty-env}
+> (extend-env* '(a) '(5) (empty-env))
+{extend-env a 5 {empty-env}}
+> (extend-env 'a 5 (empty-env))
+{extend-env a 5 {empty-env}}
+> (extend-env* '(a b) '(5 6) (empty-env))
+{extend-env b 6 {extend-env a 5 {empty-env}}}
+> (extend-env 'b 6 (extend-env 'a 5 (empty-env)))
+{extend-env b 6 {extend-env a 5 {empty-env}}}

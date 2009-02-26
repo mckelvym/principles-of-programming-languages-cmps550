@@ -1,0 +1,14 @@
+> (top (pop (pop (push 6 (push 5 (push 3 (empty-stack)))))))
+3
+> (empty-stack? (pop (pop (push 6 (push 5 (push 3 (empty-stack)))))))
+#f
+> (empty-stack? (pop (pop (pop (push 6 (push 5 (push 3 (empty-stack))))))))
+#t
+> (top (push 2 (empty-stack)))
+2
+> (top (push 3 (push 2 (empty-stack))))
+3
+> (top (pop (push 3 (push 2 (empty-stack)))))
+2
+> (top (push 3 (pop (push 2 (empty-stack)))))
+3
