@@ -1,0 +1,20 @@
+> (scan&parse "5")
+#(struct:a-program #(struct:const-exp 5))
+> (scan&parse "emptylist")
+#(struct:a-program #(struct:emptylist-exp))
+> (scan&parse "cons(-(x,1), emptylist)")
+#(struct:a-program #(struct:cons-exp #(struct:diff-exp #(struct:var-exp x) #(struct:const-exp 1)) #(struct:emptylist-exp)))
+> (scan&parse "cons(cons(-(x,1), emptylist), emptylist)")
+#(struct:a-program #(struct:cons-exp #(struct:cons-exp #(struct:diff-exp #(struct:var-exp x) #(struct:const-exp 1)) #(struct:emptylist-exp)) #(struct:emptylist-exp)))
+> (scan&parse "let x = 4 in cons(x, cons(cons(-(x,1), emptylist), emptylist))")
+#(struct:a-program
+  #(struct:let-exp
+    x
+    #(struct:const-exp 4)
+    #(struct:cons-exp #(struct:var-exp x) #(struct:cons-exp #(struct:cons-exp #(struct:diff-exp #(struct:var-exp x) #(struct:const-exp 1)) #(struct:emptylist-exp)) #(struct:emptylist-exp)))))
+> (scan&parse "null? (emptylist)")
+#(struct:a-program #(struct:null?-exp #(struct:emptylist-exp)))
+> (scan&parse "car (emptylist)")
+#(struct:a-program #(struct:car-exp #(struct:emptylist-exp)))
+> (scan&parse "cdr (emptylist)")
+#(struct:a-program #(struct:cdr-exp #(struct:emptylist-exp)))
